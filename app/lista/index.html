@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Escolha do imóvel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b6b67">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Imóveis"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header><h1>Qual destes combina?</h1><p>Toque no coração dos que gostar. No fim, envie as escolhas pelo WhatsApp.</p></header>
+<nav aria-label="Seções"><button id="a-lista" aria-pressed="true">Imóveis</button><button id="a-mapa" aria-pressed="false">Mapa</button><button id="a-fav" aria-pressed="false">Escolhidos <b id="quantos"></b></button></nav>
+<p id="instala" hidden></p>
+<div id="filtros">
+  <button id="f-pe" aria-pressed="false">Vida a pé</button><button id="f-cabe" aria-pressed="false">Valor completo</button><button id="f-q2" aria-pressed="false">2 quartos ou mais</button><button id="f-mob" aria-pressed="false">Mobiliado</button><button id="f-pn" aria-pressed="false">Ponta Negra</button><button id="f-cm" aria-pressed="false">Capim Macio</button>
+</div>
+<p id="conta" role="status">Carregando os imóveis…</p>
+<main id="lista"></main><div id="mapa" hidden></div>
+<dialog id="ficha" aria-label="Detalhes do imóvel"></dialog>
+<div id="envia" hidden><a id="zap" target="_blank" rel="noopener" href="https://wa.me/">Enviar pelo WhatsApp</a><button id="copia">Copiar</button></div>
+<script src="leaflet.js"></script><script src="pagina.js"></script>
+</body></html>
