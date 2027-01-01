@@ -1,0 +1,40 @@
+name: Atualiza a lista
+on:
+  schedule:
+    - cron: "17 9,12,15,18,21,0 * * *"   # 6h, 9h, 12h, 15h, 18h e 21h em Natal
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: lista
+  cancel-in-progress: false
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    env:
+      ALUGUEL_DADOS: ${{ github.workspace }}/dados
+      LISTA_SAIDA: ${{ github.workspace }}/pagina
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: dados
+          key: dados-${{ github.run_id }}
+          restore-keys: dados-
+      - run: python app/lista_compartilhada.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pagina
+      - id: pagina
+        uses: actions/deploy-pages@v4
